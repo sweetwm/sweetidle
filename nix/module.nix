@@ -28,9 +28,9 @@ in {
       default = {};
       example = lib.literalExpression ''
         {
-          general.before_sleep_command = "veila lock --wait-ready";
+          general.before_sleep_command = "veila lock --daemonize --wait-ready";
           listener = [
-            { timeout = 300; on_timeout = "veila lock --wait-ready"; }
+            { timeout = 300; on_timeout = "veila lock --daemonize --wait-ready"; }
             {
               timeout = 600;
               on_timeout = "sweets msg output-power '*' off";
