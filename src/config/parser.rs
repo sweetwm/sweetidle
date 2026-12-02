@@ -198,9 +198,9 @@ mod tests {
     fn parses_general_idle_hint_and_listeners() {
         let source = r#"
 [general]
-lock_command = "veila lock --wait-ready"
+lock_command = "veila lock --daemonize --wait-ready"
 unlock_command = "your-locker-control unlock"
-before_sleep_command = "veila lock --wait-ready"
+before_sleep_command = "veila lock --daemonize --wait-ready"
 after_resume_command = "sweets msg output-power '*' on"
 wait_before_sleep = true
 ignore_dbus_inhibit = false
@@ -211,7 +211,7 @@ timeout = 300
 
 [[listener]]
 timeout = 300
-on_timeout = "veila lock --wait-ready"
+on_timeout = "veila lock --daemonize --wait-ready"
 ignore_inhibit = true
 
 [[listener]]
@@ -224,7 +224,7 @@ on_resume = "sweets msg output-power '*' on"
 
         assert_eq!(
             config.general.lock_command.as_deref(),
-            Some("veila lock --wait-ready")
+            Some("veila lock --daemonize --wait-ready")
         );
         assert_eq!(
             config.general.unlock_command.as_deref(),
@@ -264,7 +264,7 @@ on_resume = "sweets msg output-power '*' on"
     fn partial_general_table_keeps_explicit_values_and_defaults_omitted_fields() {
         let source = r#"
 [general]
-lock_command = "  veila lock --wait-ready  "
+lock_command = "  veila lock --daemonize --wait-ready  "
 wait_before_sleep = false
 ignore_dbus_inhibit = true
 ignore_systemd_inhibit = true
@@ -275,7 +275,7 @@ ignore_systemd_inhibit = true
             config,
             Config {
                 general: GeneralConfig {
-                    lock_command: Some("veila lock --wait-ready".to_string()),
+                    lock_command: Some("veila lock --daemonize --wait-ready".to_string()),
                     wait_before_sleep: false,
                     ignore_dbus_inhibit: true,
                     ignore_systemd_inhibit: true,
@@ -312,7 +312,8 @@ ignore_systemd_inhibit = true
 
     #[test]
     fn rejects_missing_listener_timeout() {
-        let error = parse_error("[[listener]]\non_timeout = \"veila lock --wait-ready\"\n");
+        let error =
+            parse_error("[[listener]]\non_timeout = \"veila lock --daemonize --wait-ready\"\n");
 
         assert_eq!(
             error,

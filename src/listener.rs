@@ -332,7 +332,7 @@ mod tests {
             Ok(Some(CommandIntent {
                 listener_id: ListenerId(0),
                 kind: CommandKind::Timeout,
-                command: "veila lock --wait-ready".to_string()
+                command: "veila lock --daemonize --wait-ready".to_string()
             }))
         );
         assert_eq!(set.mark_timed_out(ListenerId(0)), Ok(None));
@@ -344,7 +344,7 @@ mod tests {
             Ok(Some(CommandIntent {
                 listener_id: ListenerId(0),
                 kind: CommandKind::Timeout,
-                command: "veila lock --wait-ready".to_string()
+                command: "veila lock --daemonize --wait-ready".to_string()
             }))
         );
     }
@@ -468,7 +468,7 @@ mod tests {
             listeners: vec![
                 ListenerConfig {
                     timeout_seconds: 300,
-                    on_timeout: Some("veila lock --wait-ready".to_string()),
+                    on_timeout: Some("veila lock --daemonize --wait-ready".to_string()),
                     on_resume: None,
                     ignore_inhibit: true,
                 },
