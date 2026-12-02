@@ -312,7 +312,8 @@ ignore_systemd_inhibit = true
 
     #[test]
     fn rejects_missing_listener_timeout() {
-        let error = parse_error("[[listener]]\non_timeout = \"veila lock --daemonize --wait-ready\"\n");
+        let error =
+            parse_error("[[listener]]\non_timeout = \"veila lock --daemonize --wait-ready\"\n");
 
         assert_eq!(
             error,
