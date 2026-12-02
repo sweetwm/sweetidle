@@ -11,7 +11,7 @@
 
 [[listener]]
 timeout = 300
-on_timeout = "veila lock --wait-ready"
+on_timeout = "sweetlock -f"
 ignore_inhibit = true
 
 [[listener]]

@@ -75,9 +75,9 @@ Enable the service:
 services.sweetidle = {
   enable = true;
   settings = {
-    general.before_sleep_command = "veila lock --wait-ready";
+    general.before_sleep_command = "veila lock --daemonize --wait-ready";
     listener = [
-      { timeout = 300; on_timeout = "veila lock --wait-ready"; }
+      { timeout = 300; on_timeout = "veila lock --daemonize --wait-ready"; }
       {
         timeout = 600;
         on_timeout = "sweets msg output-power '*' off";
@@ -109,7 +109,7 @@ sweetidle --check-config
 ```toml
 [[listener]]
 timeout = 300
-on_timeout = "veila lock --wait-ready"
+on_timeout = "veila lock --daemonize --wait-ready"
 ignore_inhibit = true # lock even while a video plays
 ```
 
@@ -128,7 +128,7 @@ Requires Linux with logind, or the [FreeBSD rc hook](https://sweetwm.org/docs/sw
 
 ```toml
 [general]
-before_sleep_command = "veila lock --wait-ready"
+before_sleep_command = "veila lock --daemonize --wait-ready"
 after_resume_command = "sweets msg output-power '*' on"
 wait_before_sleep = true
 ```
@@ -139,7 +139,7 @@ Requires Linux with logind.
 
 ```toml
 [general]
-lock_command = "veila lock --wait-ready"
+lock_command = "veila lock --daemonize --wait-ready"
 ```
 
 ### Ignore app inhibitors

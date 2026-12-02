@@ -154,8 +154,8 @@ and
 .BR [idle_hint] .
 .EX
 [general]
-lock_command = "veila lock --wait-ready"
-before_sleep_command = "veila lock --wait-ready"
+lock_command = "veila lock --daemonize --wait-ready"
+before_sleep_command = "veila lock --daemonize --wait-ready"
 wait_before_sleep = true
 
 [idle_hint]
@@ -163,7 +163,7 @@ timeout = 300
 
 [[listener]]
 timeout = 300
-on_timeout = "veila lock --wait-ready"
+on_timeout = "veila lock --daemonize --wait-ready"
 ignore_inhibit = true
 
 [[listener]]
